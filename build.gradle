@@ -1,0 +1,118 @@
+plugins {
+	id 'java'
+	id 'jacoco'
+	id 'org.springframework.boot' version '3.2.12'
+	id 'io.spring.dependency-management' version '1.1.7'
+  id 'org.flywaydb.flyway' version '9.8.1'
+}
+
+group = 'com.alchera'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.slf4j:slf4j-api:2.0.3'
+
+	// 추론 서버 호출용 RestTemplate 커넥션 풀 (FSIF-1451) — Spring Boot 3.2 BOM 이 버전 관리
+	implementation 'org.apache.httpcomponents.client5:httpclient5'
+	implementation 'javax.servlet:javax.servlet-api:4.0.1' 
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.1.0' 
+  implementation 'org.projectlombok:lombok:1.18.22'
+  implementation 'org.springframework.boot:spring-boot-starter-webflux'
+
+	// thumbnailator
+  implementation 'net.coobird:thumbnailator:0.4.14'
+
+	// validation
+  implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+	// 관측성 (actuator + micrometer prometheus) — JVM/Tomcat 메트릭을 /actuator/prometheus 로 노출 (FSIF-1412)
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'io.micrometer:micrometer-registry-prometheus'
+
+	// postgresql 관련 의존성 추가
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.postgresql:postgresql'
+  implementation 'org.hibernate.orm:hibernate-vector:6.4.4.Final'
+
+	// database migration tool flyway
+  implementation 'org.flywaydb:flyway-core:10.19.0'
+  implementation 'org.flywaydb:flyway-database-postgresql:10.19.0'
+
+	// ses외의 smtp 사용시 추가
+	implementation 'org.springframework.boot:spring-boot-starter-mail'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+
+	compileOnly 'org.projectlombok:lombok'
+  annotationProcessor 'org.projectlombok:lombok'
+
+  // 인증관련 의존성 추가 jjwt, spring security 
+  implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+  implementation 'org.springframework.boot:spring-boot-starter-security'
+
+  // aws s3 관련 의존성 추가
+  implementation 'org.springframework.cloud:spring-cloud-starter-aws:2.2.6.RELEASE'
+	implementation 'commons-io:commons-io:2.11.0'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.security:spring-security-test'
+	testImplementation 'org.testcontainers:postgresql:1.20.4'
+	testImplementation 'org.testcontainers:junit-jupiter:1.20.4'
+
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	
+	// jjwt 관련 의존성 추가
+  runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+  runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+	// Jackson 라이브러리 (이미 Spring Boot에 포함되어 있을 수 있습니다)
+  implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+	// firebase 관련, Firebase Admin SDK
+  implementation 'com.google.firebase:firebase-admin:9.2.0'
+}
+
+test {
+	testLogging {
+		events "passed", "skipped", "failed", "standardOut", "standardError"
+	}
+	useJUnitPlatform()
+	maxParallelForks = 1
+	forkEvery = 1
+	systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
+	// 단일 명령(`./gradlew test`)으로 테스트 실행 후 커버리지 리포트까지 생성
+	finalizedBy jacocoTestReport
+}
+
+jacoco {
+	toolVersion = '0.8.12'
+}
+
+jacocoTestReport {
+	dependsOn test
+	reports {
+		html.required = true
+		xml.required = true
+		csv.required = false
+	}
+	// 부팅/설정/DTO 등 로직이 없는 코드는 커버리지 측정 대상에서 제외
+	afterEvaluate {
+		classDirectories.setFrom(files(classDirectories.files.collect {
+			fileTree(dir: it, exclude: [
+				'com/alchera/indoor_fire/IndoorFireApplication*',
+				'com/alchera/indoor_fire/config/**',
+				'com/alchera/indoor_fire/dto/**'
+			])
+		}))
+	}
+}

@@ -1,0 +1,2 @@
+ALTER TABLE device
+ADD COLUMN prometheus_job VARCHAR(255) UNIQUE;

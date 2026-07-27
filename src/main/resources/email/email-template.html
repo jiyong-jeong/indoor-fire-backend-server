@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>임시 비밀번호 발급 안내</title>
+</head>
+
+<body style="margin:0; padding:0; background:#eeeeee; overflow-x:hidden;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eeeeee" style="width:100%;">
+    <tr>
+      <td align="center" style="padding:40px 0;">
+        <table width="500" cellpadding="0" cellspacing="0" border="0" bgcolor="#fff"
+          style="border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+          <tr>
+            <td style="padding:40px 32px 32px 32px;">
+              <!-- 로고/헤더 -->
+              <div style="font-size:22px; font-weight:bold; margin-bottom:32px;">
+                <span style="color:#e60023;">파이어</span><span style="color:#222;">스카우트</span>
+              </div>
+              <!-- 제목 -->
+              <div style="font-size:28px; font-weight:700; margin-bottom:32px; color:#222; line-height:1.3;">
+                임시 비밀번호<br>발급 안내
+              </div>
+              <!-- 설명 -->
+              <div style="font-size:16px; color:#222; margin-bottom:32px; line-height:1.7;">
+                안녕하세요, 고객님.<br>
+                파이어스카우트 서비스 이용을 위해 임시 비밀번호를 발급해 드립니다.<br><br>
+                임시 비밀번호로 로그인 후, 새로운 비밀번호를 설정하실 수 있습니다.
+              </div>
+              <!-- 구분선 -->
+              <div style="border-top:1px solid #e0e0e0; margin-bottom:24px;"></div>
+              <!-- 임시 비밀번호 -->
+              <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:32px;">
+                <tr>
+                  <td style="font-size:16px; color:#444; padding:12px 0; width:140px;">
+                    임시 비밀번호
+                  </td>
+                  <td style="font-size:20px; font-weight:600; color:#222; letter-spacing:1px;">
+                    {{TEMP_PASSWORD}}
+                  </td>
+                </tr>
+              </table>
+              <!-- 구분선 -->
+              <div style="border-top:1px solid #e0e0e0; margin-bottom:32px;"></div>
+              <!-- 버튼 -->
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center">
+                    <!-- <a href="https://firescout.example.com" target="_blank" -->
+                    <a href="{{SERVICE_REDIRECT_URL}}" target="_blank"
+                      style="display:inline-block; width:100%; max-width:420px; background:#0154cc; color:#fff; text-decoration:none; font-size:18px; font-weight:bold; line-height:48px; border-radius:8px; text-align:center;">
+                      로그인하러 가기
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <!-- 안내 -->
+              <div style="font-size:13px; color:#888; margin-top:32px; text-align:left;">
+                본 메일은 발신전용 입니다.
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>

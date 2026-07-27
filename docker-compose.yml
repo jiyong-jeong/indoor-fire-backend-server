@@ -1,0 +1,34 @@
+volumes:
+  cache:
+    driver: local
+
+services:
+  springapp:
+    image: indoor-fire-backend:latest
+    container_name: indoor-fire-backend
+    platform: linux/x86_64
+    ports:
+      - 8080:8080
+    restart: always
+    depends_on:
+      - db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/postgres
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      # 데모(시연) 이벤트를 HITL 경유 없이 즉시 알람 경로로 직행시킨다. (FSIF-1468)
+      # HITL 운영 중지 이후에도 재기동 시 유지되도록 배포 설정에 명시한다.
+      - DEMO_MODE_HITL_BYPASS=true
+  db:
+    image: indoor-fire-postgres
+    container_name: indoor-fire-postgres
+    build:
+      context: .
+      dockerfile: dockerfile.postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: CHANGE_ME
+      POSTGRES_DB: postgres
+    ports:
+      - 5432:5432
+    restart: always
